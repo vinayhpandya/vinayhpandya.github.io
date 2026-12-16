@@ -13,7 +13,7 @@ Contributor to mlx-graphs, a graph neural network library for Apple's MLX, and a
 *Technologies: C++, Metal, Python, MLX, Nanobind*
 
 [mlx-graphs docs](https://mlx-graphs.github.io/mlx-graphs/index.html){.btn .btn-outline-primary}
-[mlx-cluster docs](https://vinayhpandya.github.io/mlx_cluster){.btn .btn-outline-primary}
+[mlx-cluster docs](https://mlx-graphs.github.io/mlx_cluster/){.btn .btn-outline-primary}
 [Read the blog post](posts/fused-message-passing.qmd){.btn .btn-outline-primary}
 
 ## Rediska: a Redis Clone in Go
