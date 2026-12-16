@@ -21,10 +21,11 @@ Contributor to mlx-graphs, a graph neural network library for Apple's MLX, and a
 - Built around a single worker that runs every command, so the in-memory store needs no locks
 - Implemented AOF persistence, key expiry, LRU and LFU eviction, transactions, HyperLogLog and pipelining
 - Used profiling to raise pipelined throughput from about 60k to **300k+ requests/sec**, and to bring non-pipelined throughput from about half of Redis's to **within about 1.18x**
+- Published on Homebrew for macOS: `brew install vinayhpandya/tap/rediska`
 
 *Technologies: Go*
 
-[View on GitHub](https://github.com/vinayhpandya/learning-redis){.btn .btn-outline-primary}
+[View on GitHub](https://github.com/vinayhpandya/rediska){.btn .btn-outline-primary}
 [Read the blog post](posts/rediska.qmd){.btn .btn-outline-primary}
 
 ## Malware Detection from Opcode Sequences (Master's Thesis)

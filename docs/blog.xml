@@ -1595,7 +1595,7 @@ font-style: inherit;">modal</span> app logs smolm-medical-training</span></code>
 
 <section id="introduction" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
-<p><a href="https://github.com/vinayhpandya/learning-redis">Rediska</a> is a Redis clone I’ve been building in Go, mostly as a way to actually understand what Redis does under the hood — RESP parsing, an in-memory store, AOF persistence, transactions, HyperLogLog, pipelining, eviction policies — rather than just using it. This post walks through how it’s put together, what it currently supports, and how it stacks up against real Redis on <code>redis-benchmark</code>.</p>
+<p><a href="https://github.com/vinayhpandya/rediska">Rediska</a> is a Redis clone I’ve been building in Go, mostly as a way to actually understand what Redis does under the hood — RESP parsing, an in-memory store, AOF persistence, transactions, HyperLogLog, pipelining, eviction policies — rather than just using it. This post walks through how it’s put together, what it currently supports, and how it stacks up against real Redis on <code>redis-benchmark</code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1760,7 +1760,7 @@ font-style: inherit;">modal</span> app logs smolm-medical-training</span></code>
 </section>
 <section id="sec-appendix" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="sec-appendix"><span class="header-section-number">6</span> Appendix: Repository</h2>
-<p>Code referenced in this post is from <a href="https://github.com/vinayhpandya/learning-redis">vinayhpandya/learning-redis</a>.</p>
+<p>Code referenced in this post is from <a href="https://github.com/vinayhpandya/rediska">vinayhpandya/rediska</a>.</p>
 
 
 </section>

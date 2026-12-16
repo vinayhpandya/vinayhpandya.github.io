@@ -13,7 +13,7 @@ execute:
 
 ## Introduction
 
-[Rediska](https://github.com/vinayhpandya/learning-redis) is a Redis clone I've been building in Go, mostly as a way to actually understand what Redis does under the hood — RESP parsing, an in-memory store, AOF persistence, transactions, HyperLogLog, pipelining, eviction policies — rather than just using it. This post walks through how it's put together, what it currently supports, and how it stacks up against real Redis on `redis-benchmark`.
+[Rediska](https://github.com/vinayhpandya/rediska) is a Redis clone I've been building in Go, mostly as a way to actually understand what Redis does under the hood — RESP parsing, an in-memory store, AOF persistence, transactions, HyperLogLog, pipelining, eviction policies — rather than just using it. This post walks through how it's put together, what it currently supports, and how it stacks up against real Redis on `redis-benchmark`.
 
 ::: {.callout-note}
 ## What this post covers
@@ -122,4 +122,4 @@ A few things would sharpen this picture rather than leave it at "roughly 1.18x s
 
 ## Appendix: Repository {#sec-appendix}
 
-Code referenced in this post is from [vinayhpandya/learning-redis](https://github.com/vinayhpandya/learning-redis).
+Code referenced in this post is from [vinayhpandya/rediska](https://github.com/vinayhpandya/rediska).
