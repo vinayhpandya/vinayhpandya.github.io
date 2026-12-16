@@ -306,8 +306,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#mlx-cluster-open-source" id="toc-mlx-cluster-open-source" class="nav-link active" data-scroll-target="#mlx-cluster-open-source">Mlx-cluster (Open Source)</a></li>
-  <li><a href="#contributing-to-mlx-graphs" id="toc-contributing-to-mlx-graphs" class="nav-link" data-scroll-target="#contributing-to-mlx-graphs">Contributing to mlx-graphs</a></li>
+  <li><a href="#graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source" id="toc-graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source" class="nav-link active" data-scroll-target="#graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source">Graph ML on Apple Silicon: mlx-graphs &amp; mlx-cluster (Open Source)</a></li>
+  <li><a href="#rediska-a-redis-clone-in-go" id="toc-rediska-a-redis-clone-in-go" class="nav-link" data-scroll-target="#rediska-a-redis-clone-in-go">Rediska: a Redis Clone in Go</a></li>
   <li><a href="#malware-detection-from-opcode-sequences-masters-thesis" id="toc-malware-detection-from-opcode-sequences-masters-thesis" class="nav-link" data-scroll-target="#malware-detection-from-opcode-sequences-masters-thesis">Malware Detection from Opcode Sequences (Master’s Thesis)</a></li>
   <li><a href="#elliptic-bitcoin-node-classification" id="toc-elliptic-bitcoin-node-classification" class="nav-link" data-scroll-target="#elliptic-bitcoin-node-classification">Elliptic bitcoin node classification</a></li>
   </ul>
@@ -336,29 +336,26 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="mlx-cluster-open-source" class="level2">
-<h2 class="anchored" data-anchor-id="mlx-cluster-open-source">Mlx-cluster (Open Source)</h2>
-<p>Graph kernels for Apple’s MLX framework, written in C++ and Metal.</p>
+<section id="graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source" class="level2">
+<h2 class="anchored" data-anchor-id="graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source">Graph ML on Apple Silicon: mlx-graphs &amp; mlx-cluster (Open Source)</h2>
+<p>Contributor to mlx-graphs, a graph neural network library for Apple’s MLX, and author of mlx-cluster, the C++ and Metal kernel library that speeds it up.</p>
 <ul>
-<li>Wrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph <strong>about 4x faster with about 4.6x less memory</strong> than gather-scatter (M4 Pro)</li>
-<li>Built attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass</li>
-<li>Added uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling</li>
-<li>Published on PyPI, with Python bindings built using Nanobind</li>
+<li>Wrote sparse matrix (SpMM) kernels that mlx-graphs layers such as GCN, SAGE and GIN use automatically, making a GCN training step on a 1M-edge graph <strong>about 4x faster with about 4.6x less memory</strong> (M4 Pro)</li>
+<li>Built attention-score kernels for graph transformer and GATv2 layers, plus GPU random walks and neighbor sampling</li>
+<li>Added heterogeneous graph training, Node2Vec, MetaPath2Vec, hypergraph convolution, an explainability module and datasets such as Elliptic and DBLP</li>
 </ul>
 <p><em>Technologies: C++, Metal, Python, MLX, Nanobind</em></p>
-<p><a href="https://vinayhpandya.github.io/mlx_cluster" class="btn btn-outline-primary">View documentation</a> <a href="./posts/fused-message-passing.html" class="btn btn-outline-primary">Read the blog post</a></p>
+<p><a href="https://mlx-graphs.github.io/mlx-graphs/index.html" class="btn btn-outline-primary">mlx-graphs docs</a> <a href="https://vinayhpandya.github.io/mlx_cluster" class="btn btn-outline-primary">mlx-cluster docs</a> <a href="./posts/fused-message-passing.html" class="btn btn-outline-primary">Read the blog post</a></p>
 </section>
-<section id="contributing-to-mlx-graphs" class="level2">
-<h2 class="anchored" data-anchor-id="contributing-to-mlx-graphs">Contributing to mlx-graphs</h2>
-<p>Contributor to mlx-graphs, a graph neural network library for Apple Silicon, with work ranging from GPU kernels to datasets</p>
+<section id="rediska-a-redis-clone-in-go" class="level2">
+<h2 class="anchored" data-anchor-id="rediska-a-redis-clone-in-go">Rediska: a Redis Clone in Go</h2>
 <ul>
-<li>Integrated the mlx-cluster kernels, so supported layers such as GCN, SAGE and GIN use them automatically</li>
-<li>Added heterogeneous graph training, neighbor loading, MetaPath2Vec, hypergraph convolution and an explainability module</li>
-<li>Added Node2Vec and other graph transformation algorithms</li>
-<li>Added the Elliptic bitcoin dataset and heterogeneous graph datasets like DBLP</li>
+<li>Built around a single worker that runs every command, so the in-memory store needs no locks</li>
+<li>Implemented AOF persistence, key expiry, LRU and LFU eviction, transactions, HyperLogLog and pipelining</li>
+<li>Used profiling to raise pipelined throughput from about 60k to <strong>300k+ requests/sec</strong>, and to bring non-pipelined throughput from about half of Redis’s to <strong>within about 1.18x</strong></li>
 </ul>
-<p><em>Technologies: Python, MLX, Metal</em></p>
-<p><a href="https://mlx-graphs.github.io/mlx-graphs/index.html" class="btn btn-outline-primary">View documentation</a></p>
+<p><em>Technologies: Go</em></p>
+<p><a href="https://github.com/vinayhpandya/learning-redis" class="btn btn-outline-primary">View on GitHub</a> <a href="./posts/rediska.html" class="btn btn-outline-primary">Read the blog post</a></p>
 </section>
 <section id="malware-detection-from-opcode-sequences-masters-thesis" class="level2">
 <h2 class="anchored" data-anchor-id="malware-detection-from-opcode-sequences-masters-thesis">Malware Detection from Opcode Sequences (Master’s Thesis)</h2>

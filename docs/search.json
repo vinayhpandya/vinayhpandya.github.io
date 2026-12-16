@@ -81,14 +81,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Graph kernels for Apple’s MLX framework, written in C++ and Metal.\n\nWrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro)\nBuilt attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass\nAdded uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling\nPublished on PyPI, with Python bindings built using Nanobind\n\nTechnologies: C++, Metal, Python, MLX, Nanobind\nView documentation Read the blog post"
-  },
-  {
-    "objectID": "projects.html#mlx-cluster-open-source",
-    "href": "projects.html#mlx-cluster-open-source",
-    "title": "Projects",
-    "section": "",
-    "text": "Graph kernels for Apple’s MLX framework, written in C++ and Metal.\n\nWrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro)\nBuilt attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass\nAdded uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling\nPublished on PyPI, with Python bindings built using Nanobind\n\nTechnologies: C++, Metal, Python, MLX, Nanobind\nView documentation Read the blog post"
+    "text": "Contributor to mlx-graphs, a graph neural network library for Apple’s MLX, and author of mlx-cluster, the C++ and Metal kernel library that speeds it up.\n\nWrote sparse matrix (SpMM) kernels that mlx-graphs layers such as GCN, SAGE and GIN use automatically, making a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory (M4 Pro)\nBuilt attention-score kernels for graph transformer and GATv2 layers, plus GPU random walks and neighbor sampling\nAdded heterogeneous graph training, Node2Vec, MetaPath2Vec, hypergraph convolution, an explainability module and datasets such as Elliptic and DBLP\n\nTechnologies: C++, Metal, Python, MLX, Nanobind\nmlx-graphs docs mlx-cluster docs Read the blog post"
   },
   {
     "objectID": "projects.html#malware-detection-from-opcode-sequences-masters-thesis",
@@ -103,13 +96,6 @@
     "title": "Projects",
     "section": "Elliptic bitcoin node classification",
     "text": "Elliptic bitcoin node classification\nUtilized graph machine learning algorithms to classify illicit nodes in bitcoin transactions\n\nUtilized GraphSage, GNN, GCN to classify illicit nodes\nUtilized GNN explainer to verify which nodes contribute for majority of illicit nodes transaction\nContributed to make this dataset available in mlx-graphs\n\nView on Github"
-  },
-  {
-    "objectID": "projects.html#contributing-to-mlx-graphs",
-    "href": "projects.html#contributing-to-mlx-graphs",
-    "title": "Projects",
-    "section": "Contributing to mlx-graphs",
-    "text": "Contributing to mlx-graphs\nContributor to mlx-graphs, a graph neural network library for Apple Silicon, with work ranging from GPU kernels to datasets\n\nIntegrated the mlx-cluster kernels, so supported layers such as GCN, SAGE and GIN use them automatically\nAdded heterogeneous graph training, neighbor loading, MetaPath2Vec, hypergraph convolution and an explainability module\nAdded Node2Vec and other graph transformation algorithms\nAdded the Elliptic bitcoin dataset and heterogeneous graph datasets like DBLP\n\nTechnologies: Python, MLX, Metal\nView documentation"
   },
   {
     "objectID": "posts/search_results.html",
@@ -389,7 +375,7 @@
     "href": "index.html",
     "title": "Vinay Pandya",
     "section": "",
-    "text": "Software Engineer with 5 years of experience building scalable web applications and machine learning solutions. I specialize in end-to-end systems using Java, Python, and modern frameworks, with expertise in cloud deployment, data engineering, and ML implementation. I also write GPU kernels for graph neural networks on Apple Silicon, as a contributor to mlx-graphs and the author of mlx-cluster.\nMS Computer Science from San Jose State University. Based in San Francisco, CA.\n\nTech: Python, Java, C++, TypeScript, PyTorch, MLX, Metal, AWS, Docker, Kubernetes, FastAPI, React\n\n\nFeatured Projects\nMlx-cluster — C++ and Metal graph kernels for Apple’s MLX framework. Makes a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro).\nMalware Detection via Opcode Sequences — Master’s thesis using BERT and XLNet to detect malware from disassembled opcodes, achieving 97% accuracy.\nView all projects →"
+    "text": "Software Engineer with 5 years of experience building scalable web applications and machine learning solutions. I specialize in end-to-end systems using Java, Python, and modern frameworks, with expertise in cloud deployment, data engineering, and ML implementation. I also write GPU kernels for graph neural networks on Apple Silicon, as a contributor to mlx-graphs and the author of mlx-cluster.\nMS Computer Science from San Jose State University. Based in San Francisco, CA.\n\nTech: Python, Java, C++, Go, TypeScript, PyTorch, MLX, Metal, AWS, Docker, Kubernetes, FastAPI, React\n\n\nFeatured Projects\nmlx-graphs & mlx-cluster — Graph neural network library for Apple’s MLX, and the C++ and Metal kernels that speed it up. Makes a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro).\nRediska — Redis clone in Go with persistence, eviction, transactions and pipelining, reaching 300k+ pipelined requests/sec.\nMalware Detection via Opcode Sequences — Master’s thesis using BERT and XLNet to detect malware from disassembled opcodes, achieving 97% accuracy.\nView all projects →"
   },
   {
     "objectID": "unreleased/chapter_4.html",
@@ -691,5 +677,19 @@
     "title": "Fused Message Passing on Apple Silicon",
     "section": "11 Counting degrees with integers",
     "text": "11 Counting degrees with integers\nThe M1 results pointed at one more float-atomic hotspot outside our kernels: counting each node’s neighbours. Mean aggregation divides a sum by that count, and GCN normalisation uses it too. Both counted by scatter-adding 1.0 per edge, so on powerlaw-1m about 134,000 float atomic adds queued on the hub’s single counter. That’s why COO mean sat at about 253 ms on the M1 (against 72 ms for COO sum), and why GCNConv was still about 180 ms even with CSR.\nThe fix, in this release, is to count with an int32 scatter and convert to float32 afterwards:\ndeg = mx.zeros((num_nodes,), dtype=mx.int32).at[index].add(1).astype(mx.float32)\n\nIn mlx-cluster, spmm_coo(reduce=\"mean\") counts this way. spmm_csr doesn’t need it, because it reads degrees from rowptr.\nIn mlx-graphs, degree() counts this way whenever no edge weights are given. That speeds up every caller: mean aggregation on the gather-scatter path, scatter_max / scatter_min (which use it to find nodes with no neighbours) and unweighted GCNConv.\nNothing else changes. Counts are whole numbers, so the int32 result is exact, and the output is still float32. int32 rather than int64, because MLX’s GPU scatter doesn’t support int64. Converting back to float is one pass over the nodes with no contention, so it costs a fraction of a millisecond.\nWeighted degrees (a sum of edge weights) still use float atomics, since the weights aren’t whole numbers.\n\n\nNumbers come from benchmarks/spmm/bench_fused_mp.py in mlx-graphs, run with MLX 0.32.4 on an Apple M4 Pro and an Apple M1 (8 GB). Kernels live in mlx_cluster/sparse/. Documentation: fused message passing in mlx-graphs."
+  },
+  {
+    "objectID": "projects.html#graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source",
+    "href": "projects.html#graph-ml-on-apple-silicon-mlx-graphs-mlx-cluster-open-source",
+    "title": "Projects",
+    "section": "",
+    "text": "Contributor to mlx-graphs, a graph neural network library for Apple’s MLX, and author of mlx-cluster, the C++ and Metal kernel library that speeds it up.\n\nWrote sparse matrix (SpMM) kernels that mlx-graphs layers such as GCN, SAGE and GIN use automatically, making a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory (M4 Pro)\nBuilt attention-score kernels for graph transformer and GATv2 layers, plus GPU random walks and neighbor sampling\nAdded heterogeneous graph training, Node2Vec, MetaPath2Vec, hypergraph convolution, an explainability module and datasets such as Elliptic and DBLP\n\nTechnologies: C++, Metal, Python, MLX, Nanobind\nmlx-graphs docs mlx-cluster docs Read the blog post"
+  },
+  {
+    "objectID": "projects.html#rediska-a-redis-clone-in-go",
+    "href": "projects.html#rediska-a-redis-clone-in-go",
+    "title": "Projects",
+    "section": "Rediska: a Redis Clone in Go",
+    "text": "Rediska: a Redis Clone in Go\n\nBuilt around a single worker that runs every command, so the in-memory store needs no locks\nImplemented AOF persistence, key expiry, LRU and LFU eviction, transactions, HyperLogLog and pipelining\nUsed profiling to raise pipelined throughput from about 60k to 300k+ requests/sec, and to bring non-pipelined throughput from about half of Redis’s to within about 1.18x\n\nTechnologies: Go\nView on GitHub Read the blog post"
   }
 ]

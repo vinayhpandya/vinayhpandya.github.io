@@ -28,13 +28,15 @@ Software Engineer with 5 years of experience building scalable web applications 
 
 ---
 
-**Tech:** Python, Java, C++, TypeScript, PyTorch, MLX, Metal, AWS, Docker, Kubernetes, FastAPI, React
+**Tech:** Python, Java, C++, Go, TypeScript, PyTorch, MLX, Metal, AWS, Docker, Kubernetes, FastAPI, React
 
 ---
 
 ### Featured Projects
 
-**[Mlx-cluster](https://vinayhpandya.github.io/mlx_cluster/)** — C++ and Metal graph kernels for Apple's MLX framework. Makes a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro).
+**[mlx-graphs & mlx-cluster](projects.qmd)** — Graph neural network library for Apple's MLX, and the C++ and Metal kernels that speed it up. Makes a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro).
+
+**[Rediska](posts/rediska.qmd)** — Redis clone in Go with persistence, eviction, transactions and pipelining, reaching 300k+ pipelined requests/sec.
 
 **[Malware Detection via Opcode Sequences](https://scholarworks.sjsu.edu/etd_projects/1083/)** — Master's thesis using BERT and XLNet to detect malware from disassembled opcodes, achieving 97% accuracy.
 
