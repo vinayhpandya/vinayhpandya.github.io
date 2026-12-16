@@ -42,9 +42,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-0d4a9d19931feb4fee1ddab4b2489000.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8fceecfbfdab3d754058304b8370868d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-30787e02ebe4bcf4d259ff930190bfc3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -307,9 +307,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#mlx-cluster-open-source" id="toc-mlx-cluster-open-source" class="nav-link active" data-scroll-target="#mlx-cluster-open-source">Mlx-cluster (Open Source)</a></li>
+  <li><a href="#contributing-to-mlx-graphs" id="toc-contributing-to-mlx-graphs" class="nav-link" data-scroll-target="#contributing-to-mlx-graphs">Contributing to mlx-graphs</a></li>
   <li><a href="#malware-detection-from-opcode-sequences-masters-thesis" id="toc-malware-detection-from-opcode-sequences-masters-thesis" class="nav-link" data-scroll-target="#malware-detection-from-opcode-sequences-masters-thesis">Malware Detection from Opcode Sequences (Master’s Thesis)</a></li>
   <li><a href="#elliptic-bitcoin-node-classification" id="toc-elliptic-bitcoin-node-classification" class="nav-link" data-scroll-target="#elliptic-bitcoin-node-classification">Elliptic bitcoin node classification</a></li>
-  <li><a href="#contributing-to-mlx-graphs" id="toc-contributing-to-mlx-graphs" class="nav-link" data-scroll-target="#contributing-to-mlx-graphs">Contributing to mlx-graphs</a></li>
   </ul>
 </nav>
     </div>
@@ -338,13 +338,27 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="mlx-cluster-open-source" class="level2">
 <h2 class="anchored" data-anchor-id="mlx-cluster-open-source">Mlx-cluster (Open Source)</h2>
-<p>A Python library for generating and calculating random graphs efficiently on Apple GPU using mlx-graphs and mlx.</p>
+<p>Graph kernels for Apple’s MLX framework, written in C++ and Metal.</p>
 <ul>
-<li>Utilized Metal kernels with Python for efficiently calculating random walks and biased random walks, achieving <strong>1.2x performance</strong> compared to regular PyTorch kernels on macOS</li>
-<li>Used Nanobind, Poetry, and Python Packaging Index (PyPI) for publishing the package</li>
+<li>Wrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph <strong>about 4x faster with about 4.6x less memory</strong> than gather-scatter (M4 Pro)</li>
+<li>Built attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass</li>
+<li>Added uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling</li>
+<li>Published on PyPI, with Python bindings built using Nanobind</li>
 </ul>
-<p><em>Technologies: Python, MLX, Metal, Nanobind, Poetry</em></p>
-<p><a href="https://vinayhpandya.github.io/mlx_cluster" class="btn btn-outline-primary">View documentation</a></p>
+<p><em>Technologies: C++, Metal, Python, MLX, Nanobind</em></p>
+<p><a href="https://vinayhpandya.github.io/mlx_cluster" class="btn btn-outline-primary">View documentation</a> <a href="./posts/fused-message-passing.html" class="btn btn-outline-primary">Read the blog post</a></p>
+</section>
+<section id="contributing-to-mlx-graphs" class="level2">
+<h2 class="anchored" data-anchor-id="contributing-to-mlx-graphs">Contributing to mlx-graphs</h2>
+<p>Contributor to mlx-graphs, a graph neural network library for Apple Silicon, with work ranging from GPU kernels to datasets</p>
+<ul>
+<li>Integrated the mlx-cluster kernels, so supported layers such as GCN, SAGE and GIN use them automatically</li>
+<li>Added heterogeneous graph training, neighbor loading, MetaPath2Vec, hypergraph convolution and an explainability module</li>
+<li>Added Node2Vec and other graph transformation algorithms</li>
+<li>Added the Elliptic bitcoin dataset and heterogeneous graph datasets like DBLP</li>
+</ul>
+<p><em>Technologies: Python, MLX, Metal</em></p>
+<p><a href="https://mlx-graphs.github.io/mlx-graphs/index.html" class="btn btn-outline-primary">View documentation</a></p>
 </section>
 <section id="malware-detection-from-opcode-sequences-masters-thesis" class="level2">
 <h2 class="anchored" data-anchor-id="malware-detection-from-opcode-sequences-masters-thesis">Malware Detection from Opcode Sequences (Master’s Thesis)</h2>
@@ -365,18 +379,6 @@ ul.task-list li input[type="checkbox"] {
 <li>Contributed to make this dataset available in mlx-graphs</li>
 </ul>
 <p><a href="https://github.com/vinayhpandya/elliptic_bitcoin_graph_machine_learning" class="btn btn-outline-primary">View on Github</a></p>
-</section>
-<section id="contributing-to-mlx-graphs" class="level2">
-<h2 class="anchored" data-anchor-id="contributing-to-mlx-graphs">Contributing to mlx-graphs</h2>
-<p>Contributed to mlx-graphs library ranging from datasets to graph transformations</p>
-<ul>
-<li>Added elliptic bitcoin dataset to mlx-graphs</li>
-<li>Added Node2Vec and other graph transformation algorithm</li>
-<li>Added heterogeneous graphs like DBLP</li>
-<li>Added mlx_cluster to assist with random walk algorithms</li>
-</ul>
-<p><em>Technologies: mlx</em></p>
-<p><a href="https://mlx-graphs.github.io/mlx-graphs/index.html" class="btn btn-outline-primary">View documentation</a></p>
 <hr>
 
 
