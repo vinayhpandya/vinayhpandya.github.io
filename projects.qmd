@@ -26,6 +26,7 @@ Contributor to mlx-graphs, a graph neural network library for Apple's MLX, and a
 *Technologies: Go*
 
 [View on GitHub](https://github.com/vinayhpandya/rediska){.btn .btn-outline-primary}
+[Rediska docs](https://vinayhpandya.github.io/rediska/){.btn .btn-outline-primary}
 [Read the blog post](posts/rediska.qmd){.btn .btn-outline-primary}
 
 ## Malware Detection from Opcode Sequences (Master's Thesis)
