@@ -4,15 +4,30 @@ title: "Projects"
 
 ## Mlx-cluster (Open Source)
 
-A Python library for generating and calculating random graphs efficiently on Apple GPU using mlx-graphs and mlx.
+Graph kernels for Apple's MLX framework, written in C++ and Metal.
 
-- Utilized Metal kernels with Python for efficiently calculating random walks and biased random walks, achieving **1.2x performance** compared to regular PyTorch kernels on macOS
-- Used Nanobind, Poetry, and Python Packaging Index (PyPI) for publishing the package
+- Wrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph **about 4x faster with about 4.6x less memory** than gather-scatter (M4 Pro)
+- Built attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass
+- Added uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling
+- Published on PyPI, with Python bindings built using Nanobind
 
-*Technologies: Python, MLX, Metal, Nanobind, Poetry*
+*Technologies: C++, Metal, Python, MLX, Nanobind*
 
 [View documentation](https://vinayhpandya.github.io/mlx_cluster){.btn .btn-outline-primary}
+[Read the blog post](posts/fused-message-passing.qmd){.btn .btn-outline-primary}
 
+## Contributing to mlx-graphs
+
+Contributor to mlx-graphs, a graph neural network library for Apple Silicon, with work ranging from GPU kernels to datasets
+
+- Integrated the mlx-cluster kernels, so supported layers such as GCN, SAGE and GIN use them automatically
+- Added heterogeneous graph training, neighbor loading, MetaPath2Vec, hypergraph convolution and an explainability module
+- Added Node2Vec and other graph transformation algorithms
+- Added the Elliptic bitcoin dataset and heterogeneous graph datasets like DBLP
+
+*Technologies: Python, MLX, Metal*
+
+[View documentation](https://mlx-graphs.github.io/mlx-graphs/index.html){.btn .btn-outline-primary}
 
 ## Malware Detection from Opcode Sequences (Master's Thesis)
 
@@ -36,18 +51,5 @@ Utilized graph machine learning algorithms to classify illicit nodes in bitcoin 
 - Contributed  to make this dataset available in mlx-graphs
 
 [View on Github](https://github.com/vinayhpandya/elliptic_bitcoin_graph_machine_learning){.btn .btn-outline-primary}
-
-## Contributing to mlx-graphs
-
-Contributed to mlx-graphs library ranging from datasets to graph transformations
-
-- Added elliptic bitcoin dataset to mlx-graphs
-- Added Node2Vec and other graph transformation algorithm
-- Added heterogeneous graphs like DBLP
-- Added mlx_cluster to assist with random walk algorithms
-
-*Technologies: mlx*
-
-[View documentation](https://mlx-graphs.github.io/mlx-graphs/index.html){.btn .btn-outline-primary}
 
 ---

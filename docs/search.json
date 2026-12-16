@@ -81,14 +81,14 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "A Python library for generating and calculating random graphs efficiently on Apple GPU using mlx-graphs and mlx.\n\nUtilized Metal kernels with Python for efficiently calculating random walks and biased random walks, achieving 1.2x performance compared to regular PyTorch kernels on macOS\nUsed Nanobind, Poetry, and Python Packaging Index (PyPI) for publishing the package\n\nTechnologies: Python, MLX, Metal, Nanobind, Poetry\nView documentation"
+    "text": "Graph kernels for Apple’s MLX framework, written in C++ and Metal.\n\nWrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro)\nBuilt attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass\nAdded uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling\nPublished on PyPI, with Python bindings built using Nanobind\n\nTechnologies: C++, Metal, Python, MLX, Nanobind\nView documentation Read the blog post"
   },
   {
     "objectID": "projects.html#mlx-cluster-open-source",
     "href": "projects.html#mlx-cluster-open-source",
     "title": "Projects",
     "section": "",
-    "text": "A Python library for generating and calculating random graphs efficiently on Apple GPU using mlx-graphs and mlx.\n\nUtilized Metal kernels with Python for efficiently calculating random walks and biased random walks, achieving 1.2x performance compared to regular PyTorch kernels on macOS\nUsed Nanobind, Poetry, and Python Packaging Index (PyPI) for publishing the package\n\nTechnologies: Python, MLX, Metal, Nanobind, Poetry\nView documentation"
+    "text": "Graph kernels for Apple’s MLX framework, written in C++ and Metal.\n\nWrote sparse matrix (SpMM) kernels with gradients for GNN message passing, making a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro)\nBuilt attention-score kernels for graph transformer and GATv2 layers, with an atomic-free GATv2 backward pass\nAdded uniform, Node2Vec and metapath random walks on the GPU, plus multi-hop neighbor sampling\nPublished on PyPI, with Python bindings built using Nanobind\n\nTechnologies: C++, Metal, Python, MLX, Nanobind\nView documentation Read the blog post"
   },
   {
     "objectID": "projects.html#malware-detection-from-opcode-sequences-masters-thesis",
@@ -109,7 +109,7 @@
     "href": "projects.html#contributing-to-mlx-graphs",
     "title": "Projects",
     "section": "Contributing to mlx-graphs",
-    "text": "Contributing to mlx-graphs\nContributed to mlx-graphs library ranging from datasets to graph transformations\n\nAdded elliptic bitcoin dataset to mlx-graphs\nAdded Node2Vec and other graph transformation algorithm\nAdded heterogeneous graphs like DBLP\nAdded mlx_cluster to assist with random walk algorithms\n\nTechnologies: mlx\nView documentation"
+    "text": "Contributing to mlx-graphs\nContributor to mlx-graphs, a graph neural network library for Apple Silicon, with work ranging from GPU kernels to datasets\n\nIntegrated the mlx-cluster kernels, so supported layers such as GCN, SAGE and GIN use them automatically\nAdded heterogeneous graph training, neighbor loading, MetaPath2Vec, hypergraph convolution and an explainability module\nAdded Node2Vec and other graph transformation algorithms\nAdded the Elliptic bitcoin dataset and heterogeneous graph datasets like DBLP\n\nTechnologies: Python, MLX, Metal\nView documentation"
   },
   {
     "objectID": "posts/search_results.html",
@@ -389,7 +389,7 @@
     "href": "index.html",
     "title": "Vinay Pandya",
     "section": "",
-    "text": "Software Engineer with 5 years of experience building scalable web applications and machine learning solutions. I specialize in end-to-end systems using Java, Python, and modern frameworks, with expertise in cloud deployment, data engineering, and ML implementation.\nMS Computer Science from San Jose State University. Based in San Francisco, CA.\n\nTech: Python, Java, TypeScript, PyTorch, AWS, Docker, Kubernetes, FastAPI, React\n\n\nFeatured Projects\nMlx-cluster — Python library for generating random graphs on Apple GPU using mlx-graphs and Metal kernels. 1.2x faster than PyTorch on macOS.\nMalware Detection via Opcode Sequences — Master’s thesis using BERT and XLNet to detect malware from disassembled opcodes, achieving 97% accuracy.\nView all projects →"
+    "text": "Software Engineer with 5 years of experience building scalable web applications and machine learning solutions. I specialize in end-to-end systems using Java, Python, and modern frameworks, with expertise in cloud deployment, data engineering, and ML implementation. I also write GPU kernels for graph neural networks on Apple Silicon, as a contributor to mlx-graphs and the author of mlx-cluster.\nMS Computer Science from San Jose State University. Based in San Francisco, CA.\n\nTech: Python, Java, C++, TypeScript, PyTorch, MLX, Metal, AWS, Docker, Kubernetes, FastAPI, React\n\n\nFeatured Projects\nMlx-cluster — C++ and Metal graph kernels for Apple’s MLX framework. Makes a GCN training step on a 1M-edge graph about 4x faster with about 4.6x less memory than gather-scatter (M4 Pro).\nMalware Detection via Opcode Sequences — Master’s thesis using BERT and XLNet to detect malware from disassembled opcodes, achieving 97% accuracy.\nView all projects →"
   },
   {
     "objectID": "unreleased/chapter_4.html",
